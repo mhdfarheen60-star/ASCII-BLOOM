@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ASCII Bloom — Who needs flowers when you can code them?</title>
+  <meta name="description" content="An interactive botanical artwork of seven lilies grown entirely from animated ASCII characters. A generative study in light, wind and code." />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-palette="classic" data-phase="1">
+  <div class="stage">
+    <canvas id="scene" aria-label="Seven lilies blooming, drawn entirely with animated ASCII characters"></canvas>
+    <div class="stage__glow" aria-hidden="true"></div>
+    <div class="stage__scanlines" aria-hidden="true"></div>
+    <div class="stage__frame" aria-hidden="true"></div>
+    <div class="rail rail--left" aria-hidden="true">Generative botanical study &nbsp;·&nbsp; Nº 01</div>
+    <div class="rail rail--right" aria-hidden="true">Seven lilies &nbsp;·&nbsp; real-time glyphs</div>
+  </div>
+
+  <header class="masthead">
+    <a class="brand" href="#" aria-label="ASCII Bloom home">
+      <span class="brand__mark" aria-hidden="true">✳</span>
+      <span class="brand__name">ASCII Bloom</span>
+    </a>
+    <div class="masthead__right">
+      <p class="phase-chip" aria-live="polite">
+        <span class="phase-chip__dot" aria-hidden="true"></span>
+        <span data-readout="phase">Act I · Darkness</span>
+      </p>
+      <button class="ghost-btn" type="button" data-panel-toggle aria-expanded="false" aria-controls="studio">
+        Studio
+      </button>
+    </div>
+  </header>
+
+  <aside class="studio" id="studio" aria-label="Studio settings" aria-hidden="true">
+    <div class="studio__head">
+      <span class="studio__kicker">Studio</span>
+      <button class="icon-btn" type="button" data-panel-toggle aria-label="Close studio">×</button>
+    </div>
+
+    <div class="studio__theme">
+      <p class="studio__kicker">Palette</p>
+      <h2 data-theme-name>Classic</h2>
+      <p class="studio__blurb" data-theme-blurb>Scarlet, rose, gold, ivory &amp; amber</p>
+    </div>
+
+    <div class="studio__group">
+      <div class="studio__label">
+        <span>Quality</span>
+        <span class="studio__hint">render density</span>
+      </div>
+      <div class="quality" role="group" aria-label="Rendering quality">
+        <button type="button" data-quality="low" aria-pressed="false">Low</button>
+        <button type="button" data-quality="medium" aria-pressed="false">Med</button>
+        <button type="button" data-quality="high" aria-pressed="false">High</button>
+        <button type="button" data-quality="ultra" aria-pressed="false">Ultra</button>
+      </div>
+    </div>
+
+    <div class="studio__stats">
+      <div class="stat">
+        <span>Renderer</span>
+        <strong data-readout="stats">WebGL · warming up</strong>
+      </div>
+      <div class="stat">
+        <span>Camera</span>
+        <strong data-readout="zoom">100%</strong>
+      </div>
+      <div class="stat">
+        <span>Sound</span>
+        <strong>off until enabled</strong>
+      </div>
+    </div>
+
+    <div class="studio__keys">
+      <p><kbd>Drag</kbd> orbit the bouquet</p>
+      <p><kbd>Scroll</kbd> or <kbd>Pinch</kbd> to zoom</p>
+      <p><kbd>Space</kbd> pause &nbsp; <kbd>R</kbd> replay &nbsp; <kbd>S</kbd> scatter</p>
+    </div>
+  </aside>
+
+  <div class="dock-wrap">
+    <nav class="dock" aria-label="Bouquet controls">
+      <div class="dock__group">
+        <button class="ctl" type="button" data-action="replay" title="Replay the bloom (R)">
+          <span class="ctl__icon" aria-hidden="true">↺</span>
+          <span class="ctl__label">Replay</span>
+        </button>
+        <button class="ctl" type="button" data-action="pause" aria-pressed="false" title="Pause or resume (Space)">
+          <span class="ctl__icon" data-icon aria-hidden="true">❚❚</span>
+          <span class="ctl__label" data-label>Pause</span>
+        </button>
+        <button class="ctl" type="button" data-action="scatter" title="Scatter and reform the particles (S)">
+          <span class="ctl__icon" aria-hidden="true">✳</span>
+          <span class="ctl__label">Scatter</span>
+        </button>
+        <button class="ctl" type="button" data-action="rotate" aria-pressed="true" title="Toggle automatic rotation">
+          <span class="ctl__icon" aria-hidden="true">⟳</span>
+          <span class="ctl__label">Rotate</span>
+        </button>
+      </div>
+
+      <span class="dock__rule" aria-hidden="true"></span>
+
+      <div class="dock__group dock__group--zoom">
+        <button class="ctl ctl--compact" type="button" data-action="zoom-out" aria-label="Zoom out" title="Zoom out">
+          <span aria-hidden="true">−</span>
+        </button>
+        <span class="zoom-read" data-readout="zoom">100%</span>
+        <button class="ctl ctl--compact" type="button" data-action="zoom-in" aria-label="Zoom in" title="Zoom in">
+          <span aria-hidden="true">+</span>
+        </button>
+      </div>
+
+      <span class="dock__rule" aria-hidden="true"></span>
+
+      <div class="dock__sliders">
+        <label class="slider">
+          <span class="slider__name">Wind <b data-readout="wind">50%</b></span>
+          <input type="range" min="0" max="1" step="0.01" value="0.5" data-slider="wind" aria-label="Wind intensity" />
+        </label>
+        <label class="slider">
+          <span class="slider__name">Tempo <b data-readout="speed">1.00×</b></span>
+          <input type="range" min="0.25" max="2" step="0.05" value="1" data-slider="speed" aria-label="Animation speed" />
+        </label>
+      </div>
+
+      <span class="dock__rule" aria-hidden="true"></span>
+
+      <div class="dock__group">
+        <button class="ctl" type="button" data-action="palette" title="Change the flower palette (T)">
+          <span class="ctl__icon" aria-hidden="true">◑</span>
+          <span class="ctl__label">Palette</span>
+        </button>
+        <button class="ctl" type="button" data-action="atmosphere" aria-pressed="true" title="Toggle atmospheric particles">
+          <span class="ctl__icon" aria-hidden="true">✦</span>
+          <span class="ctl__label">Atmos</span>
+        </button>
+        <button class="ctl" type="button" data-action="sound" aria-pressed="false" title="Toggle sound (M)">
+          <span class="ctl__icon" data-icon aria-hidden="true">♫</span>
+          <span class="ctl__label" data-label>Sound off</span>
+        </button>
+        <button class="ctl" type="button" data-action="fullscreen" title="Enter or leave fullscreen (F)">
+          <span class="ctl__icon" aria-hidden="true">⤢</span>
+          <span class="ctl__label">Full</span>
+        </button>
+        <button class="ctl" type="button" data-action="reset" title="Reset the entire experience">
+          <span class="ctl__icon" aria-hidden="true">⟲</span>
+          <span class="ctl__label">Reset</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="loader" data-loader>
+    <div class="loader__mark" aria-hidden="true">✳</div>
+    <p class="loader__title">Composing glyphs</p>
+    <p class="loader__sub">Seven lilies · one bouquet</p>
+    <div class="loader__bar" aria-hidden="true"><span></span></div>
+  </div>
+
+  <noscript>
+    <div class="noscript">This artwork needs JavaScript and a modern browser with WebGL or Canvas 2D.</div>
+  </noscript>
+</body>
+</html>
